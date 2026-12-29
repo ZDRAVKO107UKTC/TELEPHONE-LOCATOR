@@ -1,3 +1,4 @@
+import os
 import sys
 from tracker import PhoneNumberTracker
 import tkinter as tk
@@ -8,7 +9,7 @@ class TrackerApp:
         self.root = root
         self.root.title("Phone Number Tracker")
 
-        self.api_key = "39838ca6d8b04ac085ad44e0f400ca6a"  # Replace with your OpenCage API key
+        self.api_key = os.environ["OPENCAGE_API_KEY"]
         self.tracker = PhoneNumberTracker(self.api_key)
 
         # GUI Components
@@ -41,6 +42,8 @@ class TrackerApp:
             messagebox.showerror("Error", f"An error occurred: {e}")
 
 if __name__ == "__main__":
+    if not os.environ.get("OPENCAGE_API_KEY"):
+        sys.exit("Set the OPENCAGE_API_KEY environment variable to your OpenCage API key.")
     root = tk.Tk()
     app = TrackerApp(root)
     root.mainloop()

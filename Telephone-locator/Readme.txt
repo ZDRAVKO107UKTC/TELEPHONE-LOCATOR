@@ -53,10 +53,10 @@
 
     Python библиотеки:
 
-    pip install phonenumbers folium opencage colorama tkinter
+    pip install phonenumbers folium opencage colorama
 
     OpenCage API ключ:
-    Регистрирайте се в OpenCage Geocoder и използвайте вашия ключ в кода.
+    Регистрирайте се в OpenCage Geocoder и запишете вашия ключ в променливата на средата OPENCAGE_API_KEY.
 
 7. Пример за вход и изход
 
